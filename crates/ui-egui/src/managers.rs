@@ -460,7 +460,7 @@ impl StyleError {
     /// The message in the UI language.
     fn text(&self) -> String {
         match self {
-            StyleError::Ignored(names) => format!("Ignored invalid value for: {names}"),
+            StyleError::Ignored(names) => crate::tf!("Ignored invalid value for: {names}", names = names),
             StyleError::NotANumber(label) => crate::tf!("{label}: Enter a valid number", label = crate::i18n::t(label)),
             StyleError::Refused(label, why) => format!("{}: {}", crate::i18n::t(label), crate::i18n::t(why)),
         }
@@ -3036,6 +3036,7 @@ mod plot_dialog_tests {
         crate::i18n::with_language("ru", || {
             assert_eq!(not_a_number.text(), "Высота текста: введите допустимое число");
             assert_eq!(refused.text(), "Высота текста: значение должно быть больше 0");
+            assert_eq!(StyleError::Ignored("margin, title".into()).text(), "Недопустимое значение проигнорировано: margin, title");
         });
     }
 }

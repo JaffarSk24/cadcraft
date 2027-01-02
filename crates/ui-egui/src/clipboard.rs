@@ -392,14 +392,14 @@ fn cancel_open_fallback(app: &mut CadApp, local_copy: Option<&LocalCopy>, text: 
     let open = paste_prompt_open(app);
     let own = local_copy.is_some_and(|copy| copy.marked_dxf(text) && copy.matches_session(&app.session));
     if open && !own && owner.is_some() && app.paste.fallback == owner {
-        app.session.echo(crate::i18n::t("Incomplete system clipboard DXF. Paste cancelled."));
+        app.session.echo(crate::i18n::tr(app.language(), "Incomplete system clipboard DXF. Paste cancelled."));
         app.session.cancel();
     }
 }
 
 fn cancel_recovery(app: &mut CadApp) {
     app.paste.cancel();
-    app.session.echo(crate::i18n::t("Incomplete system clipboard DXF. Paste cancelled."));
+    app.session.echo(crate::i18n::tr(app.language(), "Incomplete system clipboard DXF. Paste cancelled."));
 }
 
 /// Check again when dispatching: another event may have replaced the clipboard since we matched
@@ -409,7 +409,7 @@ fn confirm_recovery(app: &mut CadApp, serial: u64) -> bool {
         cancel_recovery(app);
         return false;
     }
-    app.session.echo(crate::i18n::t("Incomplete system clipboard DXF. Using the original drawing copy."));
+    app.session.echo(crate::i18n::tr(app.language(), "Incomplete system clipboard DXF. Using the original drawing copy."));
     true
 }
 

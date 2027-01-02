@@ -2389,6 +2389,7 @@
 	Island detection	Обнаружение островков
 	Outer	Внешний
 	Ignore	Игнорировать
+	Ignored invalid value for: {names}	Недопустимое значение проигнорировано: {names}
 	Origin: {x}, {y}	Начало: {x}, {y}
 	Dynamic Block Data	Данные динамического блока
 	Custom	Пользовательский
